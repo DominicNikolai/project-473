@@ -9,38 +9,37 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.2/p5.min.js"></script>
-<script>
-const step = 5;
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.2/p5.min.js"></script>
+    <script>
+      const step = 5;
 
-function setup() {
-  createCanvas(1600, 900);
-  background(142, 46, 139);
-  colorMode(HSB);
+      function setup() {
+        createCanvas(1600, 900);
+        background(142, 46, 139);
+        colorMode(HSB);
 
-  const xStart = random(10);
-  let yNoise = random(10);
+        const xStart = random(10);
+        let yNoise = random(10);
 
-  for (let y = 0; y <= height; y += step) {
-    yNoise += 0.1;
-    let xNoise = xStart;
+        for (let y = 0; y <= height; y += step) {
+          yNoise += 0.1;
+          let xNoise = xStart;
 
-    for (let x = 0; x <= width; x += step) {
-      xNoise += 0.1;
-      drawPoint(x, y, noise(xNoise, yNoise));
-    }
-  }
-}
+          for (let x = 0; x <= width; x += step) {
+            xNoise += 0.1;
+            drawPoint(x, y, noise(xNoise, yNoise));
+          }
+        }
+      }
 
-function drawPoint(x, y, n) {
-  push();
-  translate(x, y);
-  rotate(n * TWO_PI);
-  stroke(x * 0.1 + 20, 50, 138);
-  line(0, 0, 7, 0);
-  pop();
-}
-</script>
-
+      function drawPoint(x, y, n) {
+        push();
+        translate(x, y);
+        rotate(n * TWO_PI);
+        stroke(x * 0.1 + 20, 50, 138);
+        line(0, 0, 7, 0);
+        pop();
+      }
+    </script>
   </body>
 </html>
